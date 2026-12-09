@@ -11,17 +11,25 @@ process.on('message', async (argv) => {
     const daemon = await server(argv)
 
     daemon.on('listening', () => {
-      process.send(null)
+      process.send(null, () => {
+	if (process.connected) {
+	  process.disconnect()
+	}
+      })
     })
 
     daemon.on('error', (err) => {
       debug('server error: %O', err)
-      process.send(err)
+      if (process.connected) {
+	process.send(err)
+      }
     })
 
   } catch (err) {
     debug('server error: %O', err)
-    process.send(err)
+    if (process.connected) {
+      process.send(err)
+    }
   }
 
 })

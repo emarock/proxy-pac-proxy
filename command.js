@@ -61,6 +61,13 @@ module.exports = () => {
       boolean: true,
       default: false,
       describe: 'Display commands to reset the environment'
+    },
+    'shell': {
+      alias: 's',
+      nargs: 1,
+      string: true,
+      choices: ['bash', 'cmd', 'powershell'],
+      describe: 'The shell to generate commands for'
     }
   })
 

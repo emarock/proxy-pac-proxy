@@ -25,9 +25,10 @@ exports.handler = async (argv) => {
 	console.error(res.statusMessage)
 	process.exit(1)
       }
+      const cmd = process.platform === 'win32' ? meta.name : argv['$0']
       console.log('Proxy successfully stopped. ')
       console.log('You may reset your shell configuration ' +
-		  'by running the `' + argv['$0'] + ' env -r` command.')
+		  'by running the `' + cmd + ' env -r` command.')
     })
   } catch (err) {
     console.error('Cannot stop proxy.')

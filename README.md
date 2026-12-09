@@ -59,6 +59,18 @@ the `-u` option):
 $ export PROXYPACPROXY_URL=http://intranet.mycompany.com/proxy.pac
 ```
 
+On Windows, set it according to your shell:
+
+```powershell
+# PowerShell
+PS> $Env:PROXYPACPROXY_URL="http://intranet.mycompany.com/proxy.pac"
+```
+
+```cmd
+:: Command Prompt
+C:\> set PROXYPACPROXY_URL=http://intranet.mycompany.com/proxy.pac
+```
+
 Start the forwarding proxy server with authentication:
 
 ```
@@ -75,6 +87,18 @@ steering traffic through the new forwarding proxy:
 
 ```
 $ eval $(proxy-pac-proxy env)
+```
+
+On Windows:
+
+```powershell
+# PowerShell
+PS> proxy-pac-proxy env | Out-String | Invoke-Expression
+```
+
+```cmd
+:: Command Prompt
+C:\> FOR /f "tokens=*" %i IN ('proxy-pac-proxy env') DO @%i
 ```
 
 Test:
@@ -166,7 +190,9 @@ Options:
 
 ### proxy-pac-proxy env
 
-Display the commands to configure the shell environment.
+Display the commands to configure the shell environment. The target
+shell (`bash`, `powershell`, or `cmd`) is automatically detected, and
+can be overridden with `--shell` / `-s`.
 
 ```
 $ proxy-pac-proxy env --help
@@ -179,6 +205,8 @@ Options:
                                                        [number] [default: 8079]
   --reset, -r             Display commands to reset the environment
                                                      [boolean] [default: false]
+  --shell, -s             The shell to generate commands for
+                                [string] [choices: "bash", "cmd", "powershell"]
   -h, --help              Show help                                   [boolean]
   -v, --version           Show version number                         [boolean]
 ```
@@ -196,6 +224,7 @@ Options:
        authentication unset (i.e. don't use `-A` or `-U` options) and
        rely on application-based authentication
 
- * The `env` command only displays commands for bash. Commands for
-   other shells can be easily derived, but at this point that's a job
-   that must be done manually
+ * The `env` command supports POSIX shells (`bash`, `zsh`, `sh`, Git
+   Bash), Windows PowerShell, and Windows Command Prompt (`cmd`).
+   Commands for other shells (e.g. `fish`, `csh`) can be easily
+   derived, but at this point that's a job that must be done manually

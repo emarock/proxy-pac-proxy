@@ -44,6 +44,8 @@ exports.handler = async (argv) => {
       ])).value
     }
 
+    const cmd = process.platform === 'win32' ? meta.name : argv['$0']
+
     if (argv.foreground) {
       const daemon = await server(argv)
 
@@ -56,12 +58,13 @@ exports.handler = async (argv) => {
       daemon.on('listening', () => {
 	console.log('Proxy succesfully started.')
 	console.log('You may configure your ' +
-		    'shell by running the `' + argv['$0'] + ' env` command.')
+		    'shell by running the `' + cmd + ' env` command.')
       })
     } else {
       const daemon = fork(__dirname + path.sep + 'daemon', {
 	detached: true,
-	stdio: 'ignore'
+	stdio: 'ignore',
+	windowsHide: true
       })
 
       daemon.send(argv)
@@ -73,7 +76,11 @@ exports.handler = async (argv) => {
 	} else {
 	  console.log('Proxy succesfully started.')
 	  console.log('You may configure your ' +
-		      'shell by running the `' + argv['$0'] + ' env` command.')
+		      'shell by running the `' + cmd + ' env` command.')
+	  if (daemon.connected) {
+	    daemon.disconnect()
+	  }
+	  daemon.unref()
 	  process.exit(0)
 	}
       })
