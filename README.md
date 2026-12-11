@@ -31,7 +31,7 @@ whatnot.
 
 ## Installation
 
-> Note: *proxy-pac-proxy* requires at least Node v7.6.0
+> Note: *proxy-pac-proxy* requires at least Node v22.22.2
 
 > Note2: installation requires access to the public npmjs.com
 > repository. That is straightforward when connected to a public

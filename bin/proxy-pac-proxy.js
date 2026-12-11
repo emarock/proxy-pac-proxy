@@ -1,5 +1,5 @@
 #!/usr/bin/env node
 
-const command = require('../command')
+import command from '../command.js'
 
 command()

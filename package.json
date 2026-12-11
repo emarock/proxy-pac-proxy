@@ -7,22 +7,20 @@
     "pac",
     "proxy-pac"
   ],
+  "type": "module",
   "bin": {
     "proxy-pac-proxy": "bin/proxy-pac-proxy.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "dependencies": {
-    "async": "~2.5.0",
-    "bluebird": "^3.5.2",
-    "debug": "^4.1.0",
-    "inquirer": "~3.3.0",
-    "ip": "~1.1.5",
-    "lodash": "^4.17.11",
-    "pac-resolver": "~3.0.0",
-    "request": "^2.88.0",
-    "yargs": "~9.0.1"
+    "@inquirer/input": "^6.0.0",
+    "@inquirer/password": "^6.0.0",
+    "debug": "^4.4.3",
+    "pac-resolver": "^9.0.2",
+    "quickjs-wasi": "^3.0.0",
+    "yargs": "^18.2.1"
   },
   "devDependencies": {},
   "repository": {
@@ -33,7 +31,7 @@
     "url": "http://github.com/emarock/proxy-pac-proxy/issues"
   },
   "engines": {
-    "node": ">= 7.6"
+    "node": ">= 22.22.2"
   },
   "author": "Enrico Marocco <enrico.marocco@gmail.com>",
   "license": "Apache-2.0"
